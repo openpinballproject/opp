@@ -1,0 +1,11 @@
+#show_version=6
+##! show: show_choose_ride_for_help
+
+- duration: 1
+  lights:
+    l_spinner: off
+    l_jackpot: off
+- duration: 1
+  lights:
+    l_spinner: on
+    l_jackpot: on

@@ -1,0 +1,19 @@
+#config_version=6
+
+mode:
+  start_events: start_mode_spinner
+  stop_events: stop_mode_spinner
+  priority: 140
+
+shots:
+  spinner:
+    switch: s_spinner
+
+variable_player:
+  spinner_hit:
+    score: 2
+    spins: 1
+  mode_spinner_stopping:
+    spins:
+      action: set
+      int: 0

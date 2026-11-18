@@ -1,0 +1,267 @@
+#config_version=6
+
+# Choose job with right/left flipper rotating job selection and start button choosing current job
+# HRS:  This needs a timeout
+
+mode:
+  start_events:
+    - start_mode_choose_job
+  stop_events:
+    - stop_mode_choose_job
+  priority: 250
+
+event_player:
+  select_job_posse: mode_job_posse_start
+  select_job_hustle_jive: mode_job_hustle_jive_start
+  select_job_target_practice: mode_job_target_practice_start
+  select_job_check_hideout: mode_job_check_hideout_start
+  select_job_sniper: mode_job_sniper_start
+  select_job_sharpe: mode_job_sharpe_start
+  select_job_track_bandit: mode_job_track_bandit_start
+  select_job_kill_all: mode_job_kill_all_start
+  select_job_bar_fight: mode_job_bar_fight_start
+  select_job_duel: mode_job_duel_start
+  select_job_ride_for_help: mode_job_ride_for_help_start
+
+achievements:
+  achieve_posse:
+    show_tokens:
+      light: l_mode_posse
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_posse
+    events_when_started: start_mode_posse
+    events_when_selected: posse_selected
+  achieve_hustle_jive:
+    show_tokens:
+      light: l_mode_hustle_jive
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_hustle_jive
+    events_when_started: start_mode_hustle_jive
+    events_when_selected: hustle_jive_selected
+  achieve_target_practice:
+    show_tokens:
+      light: l_mode_target_practice
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_target_practice
+    events_when_started: start_mode_target_practice
+    events_when_selected: target_practice_selected
+  achieve_check_hideout:
+    show_tokens:
+      light: l_mode_check_hideout
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_check_hideout
+    events_when_started: start_mode_check_hideout
+    events_when_selected: check_hideout_selected
+  achieve_sniper:
+    show_tokens:
+      light: l_mode_sniper
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_sniper
+    events_when_started: start_mode_sniper
+    events_when_selected: sniper_selected
+  achieve_sharpe:
+    show_tokens:
+      light: l_mode_sharpe
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_sharpe
+    events_when_started: start_mode_sharpe
+    events_when_selected: sharpe_selected
+  achieve_track_bandit:
+    show_tokens:
+      light: l_mode_track_bandit
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_track_bandit
+    events_when_started: start_mode_track_bandit
+    events_when_selected: track_bandit_selected
+  achieve_kill_all:
+    show_tokens:
+      light: l_mode_kill_all
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_kill_all
+    events_when_started: start_mode_kill_all
+    events_when_selected: kill_all_selected
+  achieve_bar_fight:
+    show_tokens:
+      light: l_mode_bar_fight
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_bar_fight
+    events_when_started: start_mode_bar_fight
+    events_when_selected: bar_fight_selected
+  achieve_duel:
+    show_tokens:
+      light: l_mode_duel
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_duel
+    events_when_started: start_mode_duel
+    events_when_selected: duel_selected
+  achieve_ride_for_help:
+    show_tokens:
+      light: l_mode_ride_for_help
+    show_when_enabled: off
+    show_when_selected: flash
+    show_when_completed: on
+    complete_events: stop_mode_ride_for_help
+    events_when_started: start_mode_ride_for_help
+    events_when_selected: ride_for_help_selected
+
+achievement_groups:
+  job_achievements:
+    achievements:
+      - achieve_posse
+      - achieve_hustle_jive
+      - achieve_target_practice
+      - achieve_check_hideout
+      - achieve_sniper
+      - achieve_sharpe
+      - achieve_track_bandit
+      - achieve_kill_all
+      - achieve_bar_fight
+      - achieve_duel
+      - achieve_ride_for_help
+    auto_select: true
+    disable_random: true
+    start_selected_events: s_start_active, timer_choose_job_timer_complete, flipper_cancel
+    rotate_left_events: s_flipper_left_active
+    rotate_right_events: s_flipper_right_active
+    enable_events: mode_choose_job_starting
+
+sound_player:
+  posse_selected:
+    ModeCallPosse:
+      bus: voice
+      action: replace
+  hustle_jive_selected:
+    ModeHustleJive:
+      bus: voice
+      action: replace
+  target_practice_selected:
+    ModeTrgtPract:
+      bus: voice
+      action: replace
+  check_hideout_selected:
+    ModeCheckHideouts:
+      bus: voice
+      action: replace
+  sniper_selected:
+    ModeSniper:
+      bus: voice
+      action: replace
+  sharpe_selected:
+    ModeSharpeAttack:
+      bus: voice
+      action: replace
+  track_bandit_selected:
+    ModeTrackBandits:
+      bus: voice
+      action: replace
+  kill_all_selected:
+    ModeKillEmAll:
+      bus: voice
+      action: replace
+  bar_fight_selected:
+    ModeBarFight:
+      bus: voice
+      action: replace
+  duel_selected:
+    ModeDuel:
+      bus: voice
+      action: replace
+  ride_for_help_selected:
+    ModeRideForHelp:
+      bus: voice
+      action: replace
+
+show_player:
+  mode_choose_job_started:
+    show_choose_job_choose_job:
+      speed: 4
+  posse_selected:
+    show_choose_job_posse:
+      speed: 4
+  hustle_jive_selected:
+    show_choose_job_hustle_jive:
+      speed: 4
+  target_practice_selected:
+    show_choose_job_target_practice:
+      speed: 4
+  check_hideout_selected:
+    show_choose_job_check_hideout:
+      speed: 4
+  sniper_selected:
+    show_choose_job_sniper:
+      speed: 4
+  sharpe_selected:
+    show_choose_job_sharpe:
+      speed: 4
+  track_bandit_selected:
+    show_choose_job_track_bandit:
+      speed: 4
+  kill_all_selected:
+    show_choose_job_kill_all:
+      speed: 4
+  bar_fight_selected:
+    show_choose_job_bar_fight:
+      speed: 4
+  duel_selected:
+    show_choose_job_duel:
+      speed: 4
+  ride_for_help_selected:
+    show_choose_job_ride_for_help:
+      speed: 4
+  s_flipper_left_active:
+    show_choose_job_posse: stop
+    show_choose_job_hustle_jive: stop
+    show_choose_job_target_practice: stop
+    show_choose_job_check_hideout: stop
+    show_choose_job_sniper: stop
+    show_choose_job_sharpe: stop
+    show_choose_job_track_bandit: stop
+    show_choose_job_kill_all: stop
+    show_choose_job_bar_fight: stop
+    show_choose_job_duel: stop
+    show_choose_job_ride_for_help: stop
+
+  s_flipper_right_active:
+    show_choose_job_posse: stop
+    show_choose_job_hustle_jive: stop
+    show_choose_job_target_practice: stop
+    show_choose_job_check_hideout: stop
+    show_choose_job_sniper: stop
+    show_choose_job_sharpe: stop
+    show_choose_job_track_bandit: stop
+    show_choose_job_kill_all: stop
+    show_choose_job_bar_fight: stop
+    show_choose_job_duel: stop
+    show_choose_job_ride_for_help: stop
+
+timers:
+  choose_job_timer:
+    end_value: 1
+    #HRS:  This is just a testing value
+    tick_interval: 200s
+    start_running: true
+    control_events:
+      - event: s_flipper_left_active
+        action: restart
+      - event: s_flipper_right_active
+        action: restart

@@ -1,0 +1,19 @@
+#show_version=6
+##! show: show_choose_job_hustle_jive
+
+- duration: 1
+  lights:
+    l_rollover_s: off
+    l_rollover_h: off
+    l_rollover_a: off
+    l_rollover_r: off
+    l_rollover_p: off
+    l_rollover_e: off
+- duration: 1
+  lights:
+    l_rollover_s: on
+    l_rollover_h: on
+    l_rollover_a: on
+    l_rollover_r: on
+    l_rollover_p: on
+    l_rollover_e: on

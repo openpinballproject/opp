@@ -1,0 +1,15 @@
+#show_version=6
+##! show: show_choose_bar_fight
+
+- duration: 1
+  lights:
+    l_pop_upper_left: off
+    l_pop_upper_center: off
+    l_pop_bottom_upper: off
+    l_pop_bottom_lower: off
+- duration: 1
+  lights:
+    l_pop_upper_left: on
+    l_pop_upper_center: on
+    l_pop_bottom_upper: on
+    l_pop_bottom_lower: on

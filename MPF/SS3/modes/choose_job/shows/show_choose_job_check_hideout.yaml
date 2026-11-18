@@ -1,0 +1,9 @@
+#show_version=6
+##! show: show_choose_check_hideout
+
+- duration: 1
+  lights:
+    l_pop_upper_left: off
+- duration: 1
+  lights:
+    l_pop_upper_left: on

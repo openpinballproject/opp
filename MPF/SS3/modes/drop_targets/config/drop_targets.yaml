@@ -1,0 +1,58 @@
+#config_version=6
+
+mode:
+  start_events:
+    - start_mode_drop_targets
+  stop_events:
+    - stop_mode_drop_targets
+  priority: 120
+
+drop_target_banks:
+  shooter:
+    drop_targets: dt_s, dt_h, dt_o1, dt_o2, dt_t, dt_e, dt_r
+    reset_coils: c_drop_target_reset
+    reset_on_complete: 1s
+
+shot_groups:
+  shooter_targets:
+    shots: shot_shooter_s, shot_shooter_h, shot_shooter_o1, shot_shooter_o2, shot_shooter_t, shot_shooter_e, shot_shooter_r
+    reset_events:
+      start_mode_jackpot: 1s
+
+event_player:
+  player_drop_targets_hit{current_player.drop_targets_hit == 0x7f}:
+    shooter_completed
+
+variable_player:
+  shot_shooter_s_hit:
+    drop_targets_hit:
+      action: add
+      int: 1 if ((current_player.drop_targets_hit % 2) == 0) else 0
+  shot_shooter_h_hit:
+    drop_targets_hit:
+      action: add
+      int: 2 if (((current_player.drop_targets_hit//2) % 2) == 0) else 0
+  shot_shooter_o1_hit:
+    drop_targets_hit:
+      action: add
+      int: 4 if (((current_player.drop_targets_hit//4) % 2) == 0) else 0
+  shot_shooter_o2_hit:
+    drop_targets_hit:
+      action: add
+      int: 8 if (((current_player.drop_targets_hit//8) % 2) == 0) else 0
+  shot_shooter_t_hit:
+    drop_targets_hit:
+      action: add
+      int: 16 if (((current_player.drop_targets_hit//16) % 2) == 0) else 0
+  shot_shooter_e_hit:
+    drop_targets_hit:
+      action: add
+      int: 32 if (((current_player.drop_targets_hit//32) % 2) == 0) else 0
+  shot_shooter_r_hit:
+    drop_targets_hit:
+      action: add
+      int: 64 if (((current_player.drop_targets_hit//64) % 2) == 0) else 0
+  shooter_targets_unlit_hit:
+    score: 5
+  shooter_targets_lit_hit:
+    score: 2

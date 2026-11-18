@@ -1,0 +1,21 @@
+#config_version=6
+
+# Shoot again timer
+
+mode:
+  start_events:
+    - start_mode_shoot_again
+  stop_events:
+    - timer_shoot_again_timer_complete
+  priority: 105
+
+show_player:
+  mode_shoot_again_started:
+    show_shoot_again:
+      speed: 4
+
+timers:
+  shoot_again_timer:
+    end_value: 1
+    tick_interval: 10s
+    start_running: true

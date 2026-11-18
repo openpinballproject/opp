@@ -1,0 +1,43 @@
+#config_version=6
+
+# Sharpe inlane rollovers allowing rotation if level 0, or no rotation if > level 0
+
+mode:
+  start_events:
+    - start_mode_sharpe_rollovers
+  stop_events:
+    - stop_mode_sharpe_rollovers
+  priority: 200
+
+shot_groups:
+  sharpe_lanes:
+    shots: shot_sharpe_s, shot_sharpe_h, shot_sharpe_a, shot_sharpe_r, shot_sharpe_p, shot_sharpe_e
+    rotate_left_events: rotate_left_valid
+    rotate_right_events: rotate_right_valid
+    reset_events:
+      start_mode_jackpot: 1s
+      sharpe_lanes_lit_complete: 1s
+
+variable_player:
+  sharpe_lanes_lit_complete:
+    inlanes_completed:
+      action: set
+      int: 3
+    score{current_player.level == 3}: 150
+    score{current_player.level == 2}: 100
+    score{current_player.level == 1}: 75
+    score{current_player.level == 0}: 50
+  sharpe_lanes_unlit_hit:
+    score: 5
+  sharpe_lanes_lit_hit:
+    score: 2
+
+event_player:
+  s_flipper_left_active{current_player.level == 0}:
+    rotate_left_valid
+  s_flipper_right_active{current_player.level == 0}:
+    rotate_right_valid
+  sharpe_lanes_lit_complete{current_player.inlanes_completed == 3}:
+    inc_multiplier
+  player_inlanes_completed{current_player.inlanes_completed == 3}:
+    sharpe_completed

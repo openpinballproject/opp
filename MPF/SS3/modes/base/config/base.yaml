@@ -1,73 +1,197 @@
-#config_version=4
+#config_version=6
 
-#
-#===============================================================================
-## @mainpage
-#
-#                           OOOO
-#                         OOOOOOOO
-#        PPPPPPPPPPPPP   OOO    OOO   PPPPPPPPPPPPP
-#      PPPPPPPPPPPPPP   OOO      OOO   PPPPPPPPPPPPPP
-#     PPP         PPP   OOO      OOO   PPP         PPP
-#    PPP          PPP   OOO      OOO   PPP          PPP
-#    PPP          PPP   OOO      OOO   PPP          PPP
-#    PPP          PPP   OOO      OOO   PPP          PPP
-#     PPP         PPP   OOO      OOO   PPP         PPP
-#      PPPPPPPPPPPPPP   OOO      OOO   PPPPPPPPPPPPPP
-#       PPPPPPPPPPPPP   OOO      OOO   PPP
-#                 PPP   OOO      OOO   PPP
-#                 PPP   OOO      OOO   PPP
-#                 PPP   OOO      OOO   PPP
-#                 PPP    OOO    OOO    PPP
-#                 PPP     OOOOOOOO     PPP
-#                PPPPP      OOOO      PPPPP
-#
-#  This program is free software: you can redistribute it and/or modify
-#  it under the terms of the GNU General Public License as published by
-#  the Free Software Foundation, either version 3 of the License, or
-#  (at your option) any later version.
-#
-#  This program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#  GNU General Public License for more details.
-#
-#  You should have received a copy of the GNU General Public License
-#  along with this program.  If not, see <http://www.gnu.org/licenses/>.
-
-#===============================================================================
-##
-# @file    base.yaml
-# @author  Hugh Spahr
-# @date    1/8/2016
-#
-# @note    Open Pinball Project
-# @note    Copyright 2016, Hugh Spahr
-#
-# @brief yaml code for the base mode
-
-#===============================================================================
+# Base mode that starts at the beginning of each ball
+# and stops at the end of each ball.
 
 mode:
-  start_events: cmd_end_attract_mode
+  start_events: ball_starting
+  stop_events: ball_will_end
   priority: 100
 
-slide_player:
+event_player:
   mode_base_started:
-    mchncfg_guy_slide:
-      priority: 10
+    - start_mode_bumpers
+    - start_mode_drop_targets
+    - start_mode_sharpe_rollovers{current_player.level != 1}
+    - start_mode_sha_rpe_rollovers{current_player.level == 1}
+    - start_mode_kickout
+    - start_mode_spinner
+    - start_mode_shoot_again
+  mode_base_will_stop:
+    - stop_mode_bumpers
+    - stop_mode_drop_targets
+    - stop_mode_sharpe_rollovers
+    - stop_mode_sha_rpe_rollovers
+    - stop_mode_kickout
+    - stop_mode_spinner
+  kickout_hole_hit{current_player.inlanes_completed == 3 and current_player.drop_targets_hit == 0x7f}:
+    - start_mode_choose_job
+    - stop_mode_sharpe_rollovers
+    - stop_mode_sha_rpe_rollovers
+  shooter_completed{current_player.inlanes_completed == 3}:
+    - choose_job_avail
+  sharpe_completed{current_player.drop_targets_hit == 0x7f}:
+    - choose_job_avail
 
-scoring:
-  sharpe_lanes_default_unlit_hit:
+show_player:
+  choose_job_avail:
+    show_base_choose_job:
+      speed: 4
+  start_mode_choose_job:
+    show_base_choose_job: stop
+
+light_player:
+  mode_base_started:
+    l_rookie: on
+
+shot_profiles:
+  flash_on_unhit:
+    states:
+      - name: unlit
+        show: flash
+        speed: 2
+        sync_ms: 1000
+      - name: lit
+        show: on
+
+shots:
+  kickout_hole:
+    switches: s_kickout_hole
+  shot_sharpe_s:
+    switch: s_lane_upper_s
+    show_tokens:
+      light: l_rollover_s
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_sharpe_h:
+    switch: s_lane_upper_h
+    show_tokens:
+      light: l_rollover_h
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_sharpe_a:
+    switch: s_lane_upper_a
+    show_tokens:
+      light: l_rollover_a
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_sharpe_r:
+    switch: s_lane_center_r
+    show_tokens:
+      light: l_rollover_r
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_sharpe_p:
+    switch: s_lane_center_p
+    show_tokens:
+      light: l_rollover_p
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_sharpe_e:
+    switch: s_lane_center_e
+    show_tokens:
+      light: l_rollover_e
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+
+  shot_shooter_s:
+    switch: s_drop_bank_target_s
+    show_tokens:
+      light: l_drop_target_s
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_shooter_h:
+    switch: s_drop_bank_target_h
+    show_tokens:
+      light: l_drop_target_h
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_shooter_o1:
+    switch: s_drop_bank_target_o1
+    show_tokens:
+      light: l_drop_target_o1
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_shooter_o2:
+    switch: s_drop_bank_target_o2
+    show_tokens:
+      light: l_drop_target_o2
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_shooter_t:
+    switch: s_drop_bank_target_t
+    show_tokens:
+      light: l_drop_target_t
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_shooter_e:
+    switch: s_drop_bank_target_e
+    show_tokens:
+      light: l_drop_target_e
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+  shot_shooter_r:
+    switch: s_drop_bank_target_r
+    show_tokens:
+      light: l_drop_target_r
+    profile: flash_on_unhit
+    disable_events: start_mode_choose_job
+
+  # Random switches formed into shots
+  upper_rubber:
+    switches: s_upper_rubber
+  target_mine:
+    switches: s_target_mine
+  target_hideout:
+    switches: s_target_hideout
+  below_kickout:
+    switches: s_below_kickout
+  jackpot:
+    switches: s_lane_jackpot
+  above_drop_target:
+    switches: s_above_drop_target
+  drop_bank_missed:
+    switches: s_drop_bank_missed
+  lane_center_low:
+    switches: s_lane_center_low
+  center_right:
+    switches: s_center_right
+  lane_outlane:
+    switches: s_lane_outlane
+  lane_inlane:
+    switches: s_lane_inlane
+  bottom_left_sling:
+    switches: s_bottom_left_sling
+  bottom_right_rubber:
+    switches: s_bottom_right_rubber
+  bottom_right_low_rubber:
+    switches: s_bottom_right_low_rubber
+
+slide_player:
+  mode_base_started: base_slide
+
+variable_player:
+  upper_rubber_hit:
+    score: 1
+  target_mine_hit:
     score: 5
-  sharpe_lanes_default_lit_hit:
+  target_hideout_hit:
+    score: 5
+  below_kickout_hit:
+    score: 1
+  jackpot_hit:
+    score: 10
+  lane_center_low_hit:
+    score: 1
+  center_right_hit:
+    score: 1
+  lane_outlane_hit:
+    score: 5
+  lane_inlane_hit:
     score: 2
-  sharpe_lanes_default_lit_complete:
-    score: 50
-
-shot_groups:
-  sharpe_lanes:
-    rotate_left_events: left_flipper_active
-    rotate_right_events: right_flipper_active
-    reset_events:
-      sharpe_lanes_default_lit_complete: 1s
+  bottom_left_sling_hit:
+    score: 2
+  bottom_right_rubber_hit:
+    score: 1
+  bottom_right_low_rubber_hit:
+    score: 1

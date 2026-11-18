@@ -1,62 +1,65 @@
-#config_version=4
+#config_version=6
 
-#
-#===============================================================================
-## @mainpage
-#
-#                           OOOO
-#                         OOOOOOOO
-#        PPPPPPPPPPPPP   OOO    OOO   PPPPPPPPPPPPP
-#      PPPPPPPPPPPPPP   OOO      OOO   PPPPPPPPPPPPPP
-#     PPP         PPP   OOO      OOO   PPP         PPP
-#    PPP          PPP   OOO      OOO   PPP          PPP
-#    PPP          PPP   OOO      OOO   PPP          PPP
-#    PPP          PPP   OOO      OOO   PPP          PPP
-#     PPP         PPP   OOO      OOO   PPP         PPP
-#      PPPPPPPPPPPPPP   OOO      OOO   PPPPPPPPPPPPPP
-#       PPPPPPPPPPPPP   OOO      OOO   PPP
-#                 PPP   OOO      OOO   PPP
-#                 PPP   OOO      OOO   PPP
-#                 PPP   OOO      OOO   PPP
-#                 PPP    OOO    OOO    PPP
-#                 PPP     OOOOOOOO     PPP
-#                PPPPP      OOOO      PPPPP
-#
-#  This program is free software: you can redistribute it and/or modify
-#  it under the terms of the GNU General Public License as published by
-#  the Free Software Foundation, either version 3 of the License, or
-#  (at your option) any later version.
-#
-#  This program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#  GNU General Public License for more details.
-#
-#  You should have received a copy of the GNU General Public License
-#  along with this program.  If not, see <http://www.gnu.org/licenses/>.
-
-#===============================================================================
-##
-# @file    attract.yaml
-# @author  Hugh Spahr
-# @date    1/8/2016
-#
-# @note    Open Pinball Project
-# @note    Copyright 2016, Hugh Spahr
-#
-# @brief yaml file for attract mode
-
-#===============================================================================
-
-#show_player:
-#  mode_attract_started:
-#    attract_disp_loop:
-#      loops: -1
-#      speed: 1
-#    attract_light_loop: play
-#    attract_sound_loop: play
+# Attract mode that starts when the machine boots up, stops
+# whenever a game is started, and re-starts after the game ends.
+mode_settings:
+  selectable_items:
+    - attract
+    - last_scores
+    - logos
+  next_item_events: s_flipper_right_active, timer_attract_carousel_timer_complete
+  previous_item_events: s_flipper_left_active
 
 slide_player:
+  mode_attract_started: attract
+
+show_player:
   mode_attract_started:
-    mchncfg_girl_slide:
-      priority: 10
+    show_attract_modes:
+      speed: 4
+    show_attract_kick_out:
+      speed: 4
+    show_attract_drop_targets:
+      speed: 4
+    show_attract_inlanes:
+      speed: 4
+
+sound_player:
+  timer_attract_catcall_timer_complete{machine.last_catcall_callout == 1}:
+    howdyFolks:
+      bus: voice
+      events_when_stopped: attract_catcall_end
+  timer_attract_catcall_timer_complete{machine.last_catcall_callout == 0}:
+    yallComeBack:
+      bus: voice
+      events_when_stopped: attract_catcall_end
+
+timers:
+  attract_carousel_timer:
+    end_value: 1
+    tick_interval: 5s
+    start_running: true
+    control_events:
+      - event: item_highlighted
+        action: restart
+      - event: flipper_cradle
+        action: stop
+      - event: flipper_cradle_release
+        action: restart
+      - event: carousel_item_highlighted
+        action: restart
+  attract_catcall_timer:
+    end_value: 1
+    tick_interval: 5s
+    start_running: false
+    control_events:
+      - event: mode_attract_started
+        action: restart
+      - event: attract_catcall_end
+        action: restart
+
+variable_player:
+  attract_catcall_end:
+    last_catcall_callout:
+      action: set_machine
+      int: 0 if machine.last_catcall_callout + 1 >= 2 else machine.last_catcall_callout + 1

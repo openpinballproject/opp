@@ -1,0 +1,33 @@
+# Godot 4+ specific ignores
+.godot/
+.nomedia
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# MPF ignores
+__pycache__/
+*.py[cod]
+__mpfcache__
+.idea
+logs
+data
+*.egg-info
+.DS_Store
+.vscode
+gmc_slides_and_widgets/addons
+
+# SharpeShooter3 machine specific copyright restrictions
+gmc/sounds/music/GoodBadUgly.mp3
+gmc/sounds/music/Aerosmith_Sharpshooter.mp3

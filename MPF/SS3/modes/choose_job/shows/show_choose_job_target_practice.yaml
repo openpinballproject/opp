@@ -1,0 +1,43 @@
+#show_version=6
+##! show: show_choose_target_practice
+
+- duration: 1
+  lights:
+    l_spinner: off
+    l_rollover_s: off
+    l_rollover_h: off
+    l_rollover_a: off
+    l_rollover_r: off
+    l_rollover_p: off
+    l_rollover_e: off
+    l_drop_target_s: off
+    l_drop_target_h: off
+    l_drop_target_o1: off
+    l_drop_target_o2: off
+    l_drop_target_t: off
+    l_drop_target_e: off
+    l_drop_target_r: off
+    l_pop_upper_left: off
+    l_pop_upper_center: off
+    l_pop_bottom_upper: off
+    l_pop_bottom_lower: off
+- duration: 1
+  lights:
+    l_spinner: on
+    l_rollover_s: on
+    l_rollover_h: on
+    l_rollover_a: on
+    l_rollover_r: on
+    l_rollover_p: on
+    l_rollover_e: on
+    l_drop_target_s: on
+    l_drop_target_h: on
+    l_drop_target_o1: on
+    l_drop_target_o2: on
+    l_drop_target_t: on
+    l_drop_target_e: on
+    l_drop_target_r: on
+    l_pop_upper_left: on
+    l_pop_upper_center: on
+    l_pop_bottom_upper: on
+    l_pop_bottom_lower: on

@@ -1,0 +1,24 @@
+#config_version=6
+
+drop_targets:
+  dt_s:
+    switch: s_drop_bank_target_s
+    reset_coil: c_drop_target_reset
+  dt_h:
+    switch: s_drop_bank_target_h
+    reset_coil: c_drop_target_reset
+  dt_o1:
+    switch: s_drop_bank_target_o1
+    reset_coil: c_drop_target_reset
+  dt_o2:
+    switch: s_drop_bank_target_o2
+    reset_coil: c_drop_target_reset
+  dt_t:
+    switch: s_drop_bank_target_t
+    reset_coil: c_drop_target_reset
+  dt_e:
+    switch: s_drop_bank_target_e
+    reset_coil: c_drop_target_reset
+  dt_r:
+    switch: s_drop_bank_target_r
+    reset_coil: c_drop_target_reset

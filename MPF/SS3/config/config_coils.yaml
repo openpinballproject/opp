@@ -1,0 +1,7 @@
+#config_version=6
+
+coils:
+  c_trough_eject:
+    number:
+  c_drop_target_reset:
+    number:

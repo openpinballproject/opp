@@ -1,0 +1,9 @@
+#show_version=6
+##! show: show_shoot_again
+
+- duration: 1
+  lights:
+    l_shoot_again: off
+- duration: 1
+  lights:
+    l_shoot_again: on

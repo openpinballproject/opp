@@ -1,0 +1,9 @@
+#show_version=6
+##! show: show_choose_job_posse
+
+- duration: 1
+  lights:
+    l_spinner: off
+- duration: 1
+  lights:
+    l_spinner: on

@@ -1,0 +1,9 @@
+#show_version=6
+##! show: show_base_choose_job
+
+- duration: 1
+  lights:
+    l_kickout_pick_job: on
+- duration: 1
+  lights:
+    l_kickout_pick_job: off

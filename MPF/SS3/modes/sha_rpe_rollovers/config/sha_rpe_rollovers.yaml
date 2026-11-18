@@ -1,0 +1,38 @@
+#config_version=6
+
+# SHA inlane rollovers allowing rotation
+
+mode:
+  start_events:
+    - start_mode_sha_rpe_rollovers
+    # - ball_starting{current_player.level == 1}
+    # - stop_mode_jackpot{current_player.level == 1}
+  stop_events:
+    - stop_mode_sha_rpe_rollovers
+  priority: 300
+
+shot_groups:
+  sha_lanes:
+    shots: shot_sharpe_s, shot_sharpe_h, shot_sharpe_a
+    rotate_left_events: s_flipper_left_active
+    rotate_right_events: s_flipper_right_active
+    reset_events:
+      player_inlanes_completed{current_player.inlanes_completed == 3}: 1s
+
+  rpe_lanes:
+    shots: shot_sharpe_r, shot_sharpe_p, shot_sharpe_e
+    rotate_left_events: s_flipper_left_active
+    rotate_right_events: s_flipper_right_active
+    reset_events:
+      player_inlanes_completed{current_player.inlanes_completed == 3}: 1s
+
+variable_player:
+  sha_lanes_lit_complete:
+    inlanes_completed:
+      action: add
+      int: 2 if (((current_player.inlanes_completed//2) % 2) == 0) else 0
+
+  rpe_lanes_lit_complete:
+    inlanes_completed:
+      action: set
+      int: 1 if ((current_player.inlanes_completed % 2) == 0) else 0

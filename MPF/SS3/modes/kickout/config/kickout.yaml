@@ -1,0 +1,35 @@
+#config_version=6
+
+mode:
+  start_events: start_mode_kickout
+  stop_events: stop_mode_kickout
+  priority: 130
+
+# Note:  Use update of player variable to trigger update of light.
+#  Prevents need to know if light_player runs before variable_player
+light_player:
+  player_spin_mult{current_player.spin_mult == 2}:
+    l_2x: on
+  player_spin_mult{current_player.spin_mult == 3}:
+    l_3x: on
+  player_spin_mult{current_player.spin_mult == 4}:
+    l_4x: on
+  player_spin_mult{current_player.spin_mult == 5}:
+    l_5x: on
+  stop_mode_kickout_stopping:
+    l_2x: off
+    l_3x: off
+    l_4x: off
+    l_5x: off
+
+variable_player:
+  kickout_hole_hit:
+    score: current_player.spins * current_player.spin_mult
+  inc_multiplier{current_player.spin_mult <= 4}:
+    spin_mult:
+      action: add
+      int: 1
+  mode_kickout_stopping:
+    spin_mult:
+      action: set
+      int: 1
